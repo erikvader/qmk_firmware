@@ -13,7 +13,7 @@ enum custom_keycodes {
   SS_TQU,
   SS_TDQU,
   SS_DCOL,
-  SS_DEQL,
+  SS_ESQU,
   SS_TGRV,
 };
 
@@ -74,7 +74,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, _______, _______,
     _______, SE_BSLS, SE_LBRC, SE_RBRC, KC_EXLM, SE_CIRC, _______, /***/ _______, SE_DLR,  SE_QUES, SE_LABK, SE_RABK, SE_SLSH, _______,
     _______, SE_EQL,  SE_LPRN, SE_RPRN, SE_PLUS, KC_HASH, _______, /***/ _______, KC_PERC, SE_ASTR, SE_LCBR, SE_RCBR, SE_MINS, _______,
-    _______, SS_DEQL, SE_GRV,  SE_ACUT, SE_AMPR, SE_AT,            /***/          SE_TILD, SE_PIPE, SS_TDQU, SS_DCOL, SS_TQU,  _______,
+    _______, SS_ESQU, SE_GRV,  SE_ACUT, SE_AMPR, SE_AT,            /***/          SE_TILD, SE_PIPE, SS_TDQU, SS_DCOL, SS_TQU,  _______,
     _______, _______, _______, _______, _______,          _______, /***/ _______,          SS_TGRV, KC_INS,  _______, _______, _______,
     _______, _______, _______,                                     /***/                                     _______, _______, _______
     ),
@@ -307,9 +307,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       SEND_STRING("::");
     }
     return false;
-  case SS_DEQL:
+  case SS_ESQU:
     if (record->event.pressed) {
-      SEND_STRING("==");
+      SEND_STRING("\\\"");
     }
     return false;
   case SS_TGRV:
