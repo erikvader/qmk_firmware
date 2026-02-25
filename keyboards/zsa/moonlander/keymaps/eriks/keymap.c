@@ -12,8 +12,6 @@ enum custom_keycodes {
   HSV_0_0_255,
   SS_TQU,
   SS_TDQU,
-  SS_DCOL,
-  SS_ESQU,
   SS_TGRV,
 };
 
@@ -43,7 +41,9 @@ const key_override_t *key_overrides[] = {
 #define OSM_LSFT OSM(MOD_LSFT)
 #define LT_BSPC LT(_sym, KC_BSPC)
 #define LT_SPC LT(_num, KC_SPACE)
+#define xxxxxxx _______
 
+//TODO: find homes for SE_PND and SE_HALF
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_bas] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, _______, _______,
@@ -58,25 +58,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, _______, SE_ARNG,
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, SE_ODIA, SE_ADIA,
     _______, _______, _______, _______, _______, _______,          /***/          _______, _______, _______, _______, _______, _______,
-    _______, _______, _______, _______, _______,          _______, /***/ _______,          _______, _______, _______, _______, _______,
-    _______, _______, _______,                                     /***/                                     _______, _______, _______
+    _______, _______, _______, _______, _______,          xxxxxxx, /***/ _______,          _______, _______, _______, _______, _______,
+    _______, xxxxxxx, _______,                                     /***/                                     _______, _______, _______
     ),
-  //TODO: format the rest
   [_num] = LAYOUT_moonlander(
-    _______,         KC_F1,          KC_F2,          KC_F3,          KC_F4,          KC_F5,          KC_F11,                                 KC_F12, KC_F6,          KC_F7,          KC_F8,          KC_F9,          KC_F10,         _______,
-    _______, LCTL(KC_X),     KC_7,           KC_8,           KC_9,           SE_DQUO,        _______,                                 _______, KC_HOME,        KC_PGDN,        KC_PAGE_UP,     KC_END,         _______, _______,
-    _______, LCTL(KC_C),     KC_4,           KC_5,           KC_6,           KC_COMMA,       _______,                                                                 _______, KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       _______, _______,
-    _______, LCTL(KC_V),     KC_1,           KC_2,           KC_3,           KC_DOT,                                         _______, SE_PLUS,        SE_ASTR,        SE_MINS,        SE_SLSH,        _______,
-    _______, _______, _______, CW_TOGG,        KC_0,      _______,                                                                                                 _______, _______, _______, _______, _______, _______,
-    KC_DELETE,           _______, _______,                 _______, _______, _______
+    _______, KC_F1,     KC_F2, KC_F3,  KC_F4, KC_F5,    KC_F11,  /***/ KC_F12,  KC_F6,   KC_F7,   KC_F8,      KC_F9,    KC_F10,  _______,
+    _______, LCTL(KC_X),KC_7,  KC_8,   KC_9,  SE_DQUO,  _______, /***/ _______, KC_HOME, KC_PGDN, KC_PAGE_UP, KC_END,   SE_CURR, _______,
+    _______, LCTL(KC_C),KC_4,  KC_5,   KC_6,  KC_COMMA, _______, /***/ _______, KC_LEFT, KC_DOWN, KC_UP,      KC_RIGHT, SE_SECT, _______,
+    _______, LCTL(KC_V),KC_1,  KC_2,   KC_3,  KC_DOT,            /***/          SE_EURO, SE_PLUS, SE_ASTR,    SE_MINS,  SE_SLSH, _______,
+    _______, _______, _______, CW_TOGG,KC_0,            xxxxxxx, /***/ _______,          xxxxxxx, _______,    _______,  _______, _______,
+    KC_DEL,  _______, _______,                                   /***/                                        _______,  _______, _______
     ),
   [_sym] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, _______, _______,
     _______, SE_BSLS, SE_LBRC, SE_RBRC, KC_EXLM, SE_CIRC, _______, /***/ _______, SE_DLR,  SE_QUES, SE_LABK, SE_RABK, SE_SLSH, _______,
     _______, SE_EQL,  SE_LPRN, SE_RPRN, SE_PLUS, KC_HASH, _______, /***/ _______, KC_PERC, SE_ASTR, SE_LCBR, SE_RCBR, SE_MINS, _______,
-    _______, SS_ESQU, SE_GRV,  SE_ACUT, SE_AMPR, SE_AT,            /***/          SE_TILD, SE_PIPE, SS_TDQU, SS_DCOL, SS_TQU,  _______,
-    _______, _______, _______, _______, _______,          _______, /***/ _______,          SS_TGRV, KC_INS,  _______, _______, _______,
-    _______, _______, _______,                                     /***/                                     _______, _______, _______
+    _______, SE_GRV,  SE_SCLN, SE_QUOT, SE_AMPR, SE_AT,            /***/          SE_TILD, SE_PIPE, SE_DQUO, SE_COLN, SE_ACUT, _______,
+    _______, _______, _______, _______, xxxxxxx,          xxxxxxx, /***/ KC_INS,           SE_UNDS, SE_MICR, _______, _______, _______,
+    _______, _______, _______,                                     /***/                                     SS_TGRV, SS_TQU,  SS_TDQU
     ),
   //TODO: format the rest
   [_one] = LAYOUT_moonlander(
@@ -84,24 +83,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______, KC_Q,           KC_F,           KC_UP,          KC_I,           KC_Y,           _______,                                 _______, _______, _______, _______, _______, _______, _______,
     _______, KC_O,           KC_LEFT,        KC_DOWN,        KC_RIGHT,       KC_N,           _______,                                                                 _______, _______, _______, _______, _______, _______, _______,
     _______, KC_Z,           KC_X,           KC_C,           KC_D,           KC_P,                                           _______, _______, _______, _______, _______, _______,
-    _______, _______, _______, KC_TAB,         KC_SPACE,       _______,                                                                                                 _______, _______, _______, _______, _______, _______,
-    KC_ESCAPE,      _______, _______,                 _______, _______, _______
+    _______, _______, _______, KC_TAB,         KC_SPACE,       xxxxxxx,                                                                                                 _______, _______, _______, _______, _______, _______,
+    KC_ESCAPE,      _______, xxxxxxx,                 _______, _______, _______
     ),
   [_gam] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______,                                 _______, _______, _______, _______, _______, _______, _______,
     KC_TAB,         _______, KC_W,           _______, _______, _______, _______,                                 _______, _______, _______, KC_UP,          _______, _______, KC_TAB,
     KC_LEFT_SHIFT,  KC_A,           KC_S,           KC_D,           KC_F,           _______, _______,                                                                 _______, _______, KC_LEFT,        KC_DOWN,        KC_RIGHT,       KC_I,           KC_LEFT_SHIFT,
     KC_LEFT_ALT,    _______, _______, _______, _______, _______,                                 _______, _______, KC_J,           KC_K,           KC_L,           KC_LEFT_ALT,
-    _______, _______, _______, KC_LEFT_CTRL,   KC_SPACE,       _______,                                                                                                 _______, KC_SPACE,       KC_LEFT_CTRL,   _______, _______, _______,
-    KC_ESCAPE,      _______, _______,                 _______, _______, KC_ENTER
+    _______, _______, _______, KC_LEFT_CTRL,   KC_SPACE,       xxxxxxx,                                                                                                 _______, KC_SPACE,       KC_LEFT_CTRL,   _______, _______, _______,
+    KC_ESCAPE,      _______, _______,                 xxxxxxx, _______, KC_ENTER
     ),
   [_sys] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______,                                 _______, _______, _______, _______, _______, _______, _______,
     _______, RGB_HUI,        RGB_SAI,        RGB_SPI,        RGB_VAI,        HSV_125_255_255,_______,                                 _______, KC_BRIGHTNESS_UP,KC_AUDIO_VOL_DOWN,KC_AUDIO_MUTE,  KC_AUDIO_VOL_UP,_______, _______,
     _______, RGB_HUD,        RGB_SAD,        RGB_SPD,        RGB_VAD,        HSV_0_0_255,    _______,                                                                 _______, KC_BRIGHTNESS_DOWN,KC_MEDIA_PREV_TRACK,KC_MEDIA_PLAY_PAUSE,KC_MEDIA_NEXT_TRACK,_______, _______,
     _______, MAGIC_TOGGLE_NKRO,RGB_SLD,        RGB_MODE_FORWARD,TOGGLE_LAYER_COLOR,RGB_TOG,                                        _______, KC_CAPS,        KC_SCRL,        KC_NUM,         _______, _______,
-    _______, _______, _______, _______, _______, _______,                                                                                                 QK_BOOT,        _______, _______, _______, _______, _______,
-    _______, _______, _______,                 _______, _______, _______
+    _______, _______, _______, _______, _______, xxxxxxx,                                                                                                 QK_BOOT,        _______, _______, _______, _______, _______,
+    _______, _______, _______,                 _______, xxxxxxx, _______
     ),
 };
 
@@ -300,16 +299,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   case SS_TDQU:
     if (record->event.pressed) {
       SEND_STRING("\"\"\"");
-    }
-    return false;
-  case SS_DCOL:
-    if (record->event.pressed) {
-      SEND_STRING("::");
-    }
-    return false;
-  case SS_ESQU:
-    if (record->event.pressed) {
-      SEND_STRING("\\\"");
     }
     return false;
   case SS_TGRV:
