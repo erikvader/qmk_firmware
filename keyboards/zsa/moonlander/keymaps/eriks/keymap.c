@@ -1,3 +1,6 @@
+//NOTE: qmk compile -kb zsa/moonlander/reva -km eriks
+//NOTE: qmk flash zsa_moonlander_reva_eriks.bin
+
 #include QMK_KEYBOARD_H
 #include "version.h"
 #include "sendstring_swedish.h"
@@ -44,6 +47,7 @@ const key_override_t *key_overrides[] = {
 #define xxxxxxx _______
 
 //TODO: find homes for SE_PND and SE_HALF
+//TODO: add a shift_r somewhere, and all other right modifiers
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_bas] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, _______, _______,
@@ -72,8 +76,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_sym] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______, /***/ _______, _______, _______, _______, _______, _______, _______,
     _______, SE_BSLS, SE_LBRC, SE_RBRC, KC_EXLM, SE_CIRC, _______, /***/ _______, SE_DLR,  SE_QUES, SE_LABK, SE_RABK, SE_SLSH, _______,
-    _______, SE_EQL,  SE_LPRN, SE_RPRN, SE_PLUS, KC_HASH, _______, /***/ _______, KC_PERC, SE_ASTR, SE_LCBR, SE_RCBR, SE_MINS, _______,
-    _______, SE_GRV,  SE_SCLN, SE_QUOT, SE_AMPR, SE_AT,            /***/          SE_TILD, SE_PIPE, SE_DQUO, SE_COLN, SE_ACUT, _______,
+    _______, SE_TILD, SE_LPRN, SE_RPRN, SE_PLUS, KC_HASH, _______, /***/ _______, KC_PERC, SE_ASTR, SE_LCBR, SE_RCBR, SE_MINS, _______,
+    _______, SE_QUOT, SE_SCLN, SE_GRV,  SE_AMPR, SE_AT,            /***/          SE_EQL,  SE_PIPE, SE_ACUT, SE_COLN, SE_DQUO, _______,
     _______, _______, _______, _______, xxxxxxx,          xxxxxxx, /***/ KC_INS,           SE_UNDS, SE_MICR, _______, _______, _______,
     _______, _______, _______,                                     /***/                                     SS_TGRV, SS_TQU,  SS_TDQU
     ),
@@ -86,6 +90,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______, _______, _______, KC_TAB,         KC_SPACE,       xxxxxxx,                                                                                                 _______, _______, _______, _______, _______, _______,
     KC_ESCAPE,      _______, xxxxxxx,                 _______, _______, _______
     ),
+  //TODO: add numbers
   [_gam] = LAYOUT_moonlander(
     _______, _______, _______, _______, _______, _______, _______,                                 _______, _______, _______, _______, _______, _______, _______,
     KC_TAB,         _______, KC_W,           _______, _______, _______, _______,                                 _______, _______, _______, KC_UP,          _______, _______, KC_TAB,
